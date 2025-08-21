@@ -1,0 +1,49 @@
+services:
+  apache:
+    image: httpd:latest
+    container_name: my-apache-app
+    ports:
+      - '80:80'
+    volumes:
+      - ./html:/usr/local/apache2/htdocs
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: '512M'
+        reservations:
+          cpus: '0.25'
+          memory: '256M'
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: my-phpmyadmin
+    environment:
+      - PMA_ARBITRARY=1
+      - PMA_HOST=db
+      - PMA_PORT=3306
+      - PMA_USER=usuario
+      - PMA_PASSWORD=senha123
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+  db:
+    image: mysql:latest
+    container_name: my-mysql-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=admin
+      - MYSQL_DATABASE=meubanco
+      - MYSQL_USER=usuario
+      - MYSQL_PASSWORD=senha123
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data:/var/lib/mysql
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: '512M'
+        reservations:
+          cpus: '0.25'
+          memory: '256M'

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Introdução ao Docker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    h1 {
+      color: #0d6efd;
+    }
+    code {
+      background-color: #eaeaea;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    pre {
+      background-color: #eaeaea;
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Introdução ao Docker</h1>
+    <p><strong>O que é Docker?</strong></p>
+    <p>Docker é uma plataforma que permite criar, implantar e executar aplicações em contêineres. Os contêineres são ambientes isolados que garantem que a aplicação funcione da mesma forma em qualquer lugar.</p>
+
+    <p><strong>Para que serve?</strong></p>
+    <ul>
+      <li>Empacotar aplicações com todas as suas dependências.</li>
+      <li>Garantir consistência entre ambientes de desenvolvimento, teste e produção.</li>
+      <li>Facilitar o deploy e escalabilidade de aplicações.</li>
+    </ul>
+
+    <p><strong>Comandos básicos:</strong></p>
+    <pre>
+# Verificar versão do Docker
+docker --version
+
+# Listar contêineres em execução
+docker ps
+
+# Listar todos os contêineres (inclusive os parados)
+docker ps -a
+
+# Executar um contêiner com imagem do Ubuntu
+docker run -it ubuntu bash
+
+# Parar um contêiner
+docker stop &lt;ID ou nome do contêiner&gt;
+
+# Remover um contêiner
+docker rm &lt;ID ou nome do contêiner&gt;
+
+# Listar imagens disponíveis
+docker images
+
+# Remover uma imagem
+docker rmi &lt;nome da imagem&gt;
+    </pre>
+
+    <p><strong>Exemplo de uso:</strong></p>
+    <p>Para rodar um servidor web Nginx em segundos:</p>
+    <pre>
+docker run -d -p 8080:80 nginx
+    </pre>
+    <p>Depois, acesse <code>http://localhost:8080</code> no navegador.</p>
+
+    <p><em>Essa é apenas uma introdução. Docker é uma ferramenta poderosa e essencial para desenvolvedores modernos!</em></p>
+  </div>
+</body>
+</html>
